@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorHub - Junior Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">M</span>
+            <span class="logo-text">MentorHub</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">Find Mentors</a></li>
+            <li><a href="#">My Sessions</a></li>
+            <li><a href="#">Messages</a></li>
+        </ul>
+        <div class="nav-profile">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=junior" alt="Profile" class="nav-avatar">
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Side - Profile Section -->
+        <aside class="profile-section">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=junior" alt="Your Avatar" class="profile-avatar">
+                    <div class="online-badge">Online</div>
+                </div>
+                <h2 class="profile-name">Rahul Sharma</h2>
+                <p class="profile-role">Junior Developer</p>
+                <p class="profile-bio">Learning web development and looking for guidance in React and Node.js</p>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Sessions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Mentors</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Hours</span>
+                    </div>
+                </div>
+
+                <button class="edit-profile-btn">Edit Profile</button>
+            </div>
+
+            <!-- Activity Time Card -->
+            <div class="activity-card">
+                <h3 class="card-title">Your Activity</h3>
+                <div class="activity-time">
+                    <div class="time-circle">
+                        <span class="time-number">47</span>
+                        <span class="time-unit">days</span>
+                    </div>
+                    <p class="time-label">Active on MentorHub</p>
+                </div>
+                <div class="activity-details">
+                    <div class="activity-row">
+                        <span>Joined Date</span>
+                        <span>Feb 23, 2026</span>
+                    </div>
+                    <div class="activity-row">
+                        <span>Last Active</span>
+                        <span>Today</span>
+                    </div>
+                    <div class="activity-row">
+                        <span>Total Learning</span>
+                        <span>24 hrs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills I Want to Learn -->
+            <div class="skills-card">
+                <h3 class="card-title">Skills I Want to Learn</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Data Structures</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Side - Mentor Listing -->
+        <section class="mentors-section">
+            <div class="section-header">
+                <h2>Find Your Mentor</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="Search by skill or name..." class="search-input">
+                    <button class="search-btn">Search</button>
+                </div>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="filter-bar">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Web Dev</button>
+                <button class="filter-btn">Mobile</button>
+                <button class="filter-btn">Data Science</button>
+                <button class="filter-btn">DSA</button>
+            </div>
+
+            <!-- Mentor Cards -->
+            <div class="mentors-grid">
+                <!-- Mentor Card 1 -->
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mentor1" alt="Mentor" class="mentor-avatar">
+                        <div class="mentor-info">
+                            <h3 class="mentor-name">Priya Singh</h3>
+                            <p class="mentor-title">Senior Software Engineer at Google</p>
+                        </div>
+                    </div>
+                    <div class="mentor-rating">
+                        <div class="stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <span class="rating-text">5.0 (48 reviews)</span>
+                    </div>
+                    <p class="mentor-desc">I help students crack coding interviews and build real-world projects. 5+ years experience in MERN stack.</p>
+                    <div class="mentor-skills">
+                        <span class="mentor-skill">React</span>
+                        <span class="mentor-skill">Node.js</span>
+                        <span class="mentor-skill">System Design</span>
+                    </div>
+                    <div class="mentor-footer">
+                        <div class="mentor-price">
+                            <span class="price-amount">₹500</span>
+                            <span class="price-unit">/session</span>
+                        </div>
+                        <button class="book-btn">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Mentor Card 2 -->
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mentor2" alt="Mentor" class="mentor-avatar">
+                        <div class="mentor-info">
+                            <h3 class="mentor-name">Amit Verma</h3>
+                            <p class="mentor-title">Tech Lead at Microsoft</p>
+                        </div>
+                    </div>
+                    <div class="mentor-rating">
+                        <div class="stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <span class="rating-text">4.8 (36 reviews)</span>
+                    </div>
+                    <p class="mentor-desc">DSA expert with focus on competitive programming. I have mentored 100+ students for placements.</p>
+                    <div class="mentor-skills">
+                        <span class="mentor-skill">DSA</span>
+                        <span class="mentor-skill">C++</span>
+                        <span class="mentor-skill">Algorithms</span>
+                    </div>
+                    <div class="mentor-footer">
+                        <div class="mentor-price">
+                            <span class="price-amount">₹600</span>
+                            <span class="price-unit">/session</span>
+                        </div>
+                        <button class="book-btn">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Mentor Card 3 -->
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mentor3" alt="Mentor" class="mentor-avatar">
+                        <div class="mentor-info">
+                            <h3 class="mentor-name">Sneha Patel</h3>
+                            <p class="mentor-title">Data Scientist at Amazon</p>
+                        </div>
+                    </div>
+                    <div class="mentor-rating">
+                        <div class="stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <span class="rating-text">4.9 (52 reviews)</span>
+                    </div>
+                    <p class="mentor-desc">Python and ML specialist. I make complex topics easy to understand for beginners.</p>
+                    <div class="mentor-skills">
+                        <span class="mentor-skill">Python</span>
+                        <span class="mentor-skill">Machine Learning</span>
+                        <span class="mentor-skill">SQL</span>
+                    </div>
+                    <div class="mentor-footer">
+                        <div class="mentor-price">
+                            <span class="price-amount">₹700</span>
+                            <span class="price-unit">/session</span>
+                        </div>
+                        <button class="book-btn">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Mentor Card 4 -->
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mentor4" alt="Mentor" class="mentor-avatar">
+                        <div class="mentor-info">
+                            <h3 class="mentor-name">Rohit Kumar</h3>
+                            <p class="mentor-title">Full Stack Developer at Flipkart</p>
+                        </div>
+                    </div>
+                    <div class="mentor-rating">
+                        <div class="stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <span class="rating-text">4.6 (29 reviews)</span>
+                    </div>
+                    <p class="mentor-desc">Building apps for 4 years. I focus on practical skills that companies actually want.</p>
+                    <div class="mentor-skills">
+                        <span class="mentor-skill">JavaScript</span>
+                        <span class="mentor-skill">MongoDB</span>
+                        <span class="mentor-skill">Express</span>
+                    </div>
+                    <div class="mentor-footer">
+                        <div class="mentor-price">
+                            <span class="price-amount">₹450</span>
+                            <span class="price-unit">/session</span>
+                        </div>
+                        <button class="book-btn">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Mentor Card 5 -->
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mentor5" alt="Mentor" class="mentor-avatar">
+                        <div class="mentor-info">
+                            <h3 class="mentor-name">Ananya Gupta</h3>
+                            <p class="mentor-title">Mobile Developer at Swiggy</p>
+                        </div>
+                    </div>
+                    <div class="mentor-rating">
+                        <div class="stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <span class="rating-text">4.7 (41 reviews)</span>
+                    </div>
+                    <p class="mentor-desc">React Native and Flutter expert. I teach how to build apps from scratch to play store.</p>
+                    <div class="mentor-skills">
+                        <span class="mentor-skill">React Native</span>
+                        <span class="mentor-skill">Flutter</span>
+                        <span class="mentor-skill">Firebase</span>
+                    </div>
+                    <div class="mentor-footer">
+                        <div class="mentor-price">
+                            <span class="price-amount">₹550</span>
+                            <span class="price-unit">/session</span>
+                        </div>
+                        <button class="book-btn">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Mentor Card 6 -->
+                <div class="mentor-card">
+                    <div class="mentor-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mentor6" alt="Mentor" class="mentor-avatar">
+                        <div class="mentor-info">
+                            <h3 class="mentor-name">Vikash Jha</h3>
+                            <p class="mentor-title">Backend Engineer at Razorpay</p>
+                        </div>
+                    </div>
+                    <div class="mentor-rating">
+                        <div class="stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <span class="rating-text">4.5 (33 reviews)</span>
+                    </div>
+                    <p class="mentor-desc">Backend specialist with Java and Spring Boot. I help with low-level design concepts.</p>
+                    <div class="mentor-skills">
+                        <span class="mentor-skill">Java</span>
+                        <span class="mentor-skill">Spring Boot</span>
+                        <span class="mentor-skill">Microservices</span>
+                    </div>
+                    <div class="mentor-footer">
+                        <div class="mentor-price">
+                            <span class="price-amount">₹500</span>
+                            <span class="price-unit">/session</span>
+                        </div>
+                        <button class="book-btn">Book Session</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 MentorHub. Made with dedication for learners.</p>
+    </footer>
+</body>
+</html>
