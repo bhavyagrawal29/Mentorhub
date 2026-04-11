@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const Session = require('../models/Session');
-const Mentor = require('../models/Mentor');
+const Session = require('../models/session');
+const Mentor = require('../models/mentor');
 const { protect } = require('../middleware/auth');
 
 // All session routes require authentication

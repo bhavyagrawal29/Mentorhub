@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const Mentor = require('../models/Mentor');
+const Mentor = require('../models/mentor');
 const { protect } = require('../middleware/auth');
 
 // ─── GET /api/mentors ─────────────────────────────────────────────────────────

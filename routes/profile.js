@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
-const Session = require('../models/Session');
+const Session = require('../models/session');
 const { protect } = require('../middleware/auth');
 
 // All profile routes require authentication
