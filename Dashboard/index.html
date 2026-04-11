@@ -326,5 +326,337 @@
     <footer class="footer">
         <p>© 2026 MentorHub. Made with dedication for learners.</p>
     </footer>
+    <script>
+// ─── CONFIG ──────────────────────────────────────────────────────────────────
+const API = 'http://localhost:5000/api';
+ 
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let currentUser   = null;
+let currentFilter = 'All';
+let searchDebounce;
+ 
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function getToken() {
+    return localStorage.getItem('mh_token');
+}
+ 
+function authHeaders() {
+    const t = getToken();
+    return t
+        ? { 'Content-Type': 'application/json', Authorization: `Bearer ${t}` }
+        : { 'Content-Type': 'application/json' };
+}
+ 
+function showToast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = `toast ${type} show`;
+    setTimeout(() => el.classList.remove('show'), 3500);
+}
+ 
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+ 
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
+function handleNavAvatarClick() {
+    if (currentUser) {
+        if (confirm(`Logged in as ${currentUser.name}.\n\nClick OK to logout.`)) {
+            logout();
+        }
+    } else {
+        openModal('authModal');
+    }
+}
+ 
+function switchTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('loginForm').style.display    = isLogin ? 'block' : 'none';
+    document.getElementById('registerForm').style.display = isLogin ? 'none'  : 'block';
+    document.getElementById('loginTab').classList.toggle('active', isLogin);
+    document.getElementById('registerTab').classList.toggle('active', !isLogin);
+}
+ 
+async function handleLogin() {
+    const email    = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    if (!email || !password) return showToast('Please fill in all fields.', 'error');
+ 
+    try {
+        const res  = await fetch(`${API}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+ 
+        localStorage.setItem('mh_token', data.token);
+        currentUser = data.user;
+        closeModal('authModal');
+        showToast(`Welcome back, ${data.user.name}! 🎉`);
+        loadProfile();
+    } catch (err) {
+        showToast(err.message, 'error');
+    }
+}
+ 
+async function handleRegister() {
+    const name     = document.getElementById('regName').value.trim();
+    const email    = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const role     = document.getElementById('regRole').value.trim();
+    const bio      = document.getElementById('regBio').value.trim();
+ 
+    if (!name || !email || !password) return showToast('Name, email and password are required.', 'error');
+ 
+    try {
+        const res  = await fetch(`${API}/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password, role, bio }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+ 
+        localStorage.setItem('mh_token', data.token);
+        currentUser = data.user;
+        closeModal('authModal');
+        showToast(`Account created! Welcome, ${data.user.name}! 🚀`);
+        loadProfile();
+    } catch (err) {
+        showToast(err.message, 'error');
+    }
+}
+ 
+function logout() {
+    localStorage.removeItem('mh_token');
+    currentUser = null;
+    // Reset profile to defaults
+    updateProfileUI({
+        name: 'Guest User', role: 'Not logged in',
+        bio: 'Login to personalise your dashboard.',
+        avatarSeed: 'guest', skillsToLearn: [],
+        joinedDate: null, lastActive: null, daysActive: 0,
+        stats: { totalSessions: 0, completedSessions: 0, totalHours: 0, mentorsCount: 0 }
+    });
+    showToast('Logged out successfully.');
+}
+ 
+// ─── PROFILE ──────────────────────────────────────────────────────────────────
+async function loadProfile() {
+    const token = getToken();
+    if (!token) return;
+    try {
+        const res  = await fetch(`${API}/profile`, { headers: authHeaders() });
+        const data = await res.json();
+        if (!data.success) return;
+        currentUser = data.profile;
+        updateProfileUI(data.profile);
+    } catch (_) {}
+}
+ 
+function updateProfileUI(p) {
+    const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.avatarSeed || 'user'}`;
+    document.getElementById('profileAvatar').src = avatarUrl;
+    document.getElementById('navAvatar').src      = avatarUrl;
+    document.getElementById('profileName').textContent = p.name;
+    document.getElementById('profileRole').textContent = p.role || 'Developer';
+    document.getElementById('profileBio').textContent  = p.bio  || '';
+ 
+    const s = p.stats || {};
+    document.getElementById('statSessions').textContent = s.totalSessions  || 0;
+    document.getElementById('statMentors').textContent  = s.mentorsCount   || 0;
+    document.getElementById('statHours').textContent    = s.totalHours     || 0;
+    document.getElementById('daysActive').textContent   = p.daysActive     || 0;
+ 
+    document.getElementById('totalLearning').textContent = `${s.totalHours || 0} hrs`;
+    document.getElementById('joinedDate').textContent =
+        p.joinedDate ? new Date(p.joinedDate).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) : '-';
+ 
+    // Render skill tags
+    const skillsList = document.getElementById('skillsList');
+    if (p.skillsToLearn && p.skillsToLearn.length) {
+        skillsList.innerHTML = p.skillsToLearn.map(s => `<span class="skill-tag">${s}</span>`).join('');
+    }
+}
+ 
+function handleEditProfile() {
+    if (!currentUser) return openModal('authModal');
+    document.getElementById('editName').value  = currentUser.name  || '';
+    document.getElementById('editRole').value  = currentUser.role  || '';
+    document.getElementById('editBio').value   = currentUser.bio   || '';
+    document.getElementById('editSkills').value = (currentUser.skillsToLearn || []).join(', ');
+    openModal('editProfileModal');
+}
+ 
+async function handleProfileUpdate() {
+    const name   = document.getElementById('editName').value.trim();
+    const role   = document.getElementById('editRole').value.trim();
+    const bio    = document.getElementById('editBio').value.trim();
+    const skills = document.getElementById('editSkills').value
+                     .split(',').map(s => s.trim()).filter(Boolean);
+ 
+    try {
+        const res  = await fetch(`${API}/profile`, {
+            method: 'PUT',
+            headers: authHeaders(),
+            body: JSON.stringify({ name, role, bio, skillsToLearn: skills }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+ 
+        currentUser = { ...currentUser, name, role, bio, skillsToLearn: skills };
+        updateProfileUI({ ...currentUser, stats: currentUser.stats || {} });
+        closeModal('editProfileModal');
+        showToast('Profile updated successfully!');
+    } catch (err) {
+        showToast(err.message, 'error');
+    }
+}
+ 
+// ─── MENTORS ─────────────────────────────────────────────────────────────────
+function setFilter(btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.category;
+    loadMentors();
+}
+ 
+function handleSearchKeyup(e) {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(loadMentors, 400);
+}
+ 
+async function loadMentors() {
+    const grid   = document.getElementById('mentorsGrid');
+    const search = document.getElementById('searchInput').value.trim();
+ 
+    grid.innerHTML = `<div class="grid-loading"><div class="loading-spinner"></div><p>Loading mentors...</p></div>`;
+ 
+    try {
+        const params = new URLSearchParams({ sort: 'rating', limit: 12 });
+        if (search)                         params.set('search', search);
+        if (currentFilter && currentFilter !== 'All') params.set('category', currentFilter);
+ 
+        const res  = await fetch(`${API}/mentors?${params}`);
+        const data = await res.json();
+ 
+        if (!data.success || data.mentors.length === 0) {
+            grid.innerHTML = `<div class="grid-loading"><p style="font-size:16px">No mentors found.</p><p style="margin-top:8px">Try a different search or filter.</p></div>`;
+            return;
+        }
+ 
+        grid.innerHTML = data.mentors.map(renderMentorCard).join('');
+    } catch (err) {
+        grid.innerHTML = `<div class="grid-loading"><p style="color:#ef4444">Failed to load mentors.<br>Make sure the backend server is running.</p></div>`;
+    }
+}
+ 
+function renderMentorCard(m) {
+    const stars = Array.from({ length: 5 }, (_, i) =>
+        `<span class="star ${i < Math.round(m.averageRating) ? 'filled' : ''}">★</span>`
+    ).join('');
+ 
+    const skills = (m.skills || [])
+        .map(s => `<span class="mentor-skill">${s}</span>`).join('');
+ 
+    return `
+    <div class="mentor-card">
+        <div class="mentor-header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${m.avatarSeed}"
+                 alt="${m.name}" class="mentor-avatar">
+            <div class="mentor-info">
+                <h3 class="mentor-name">${m.name}</h3>
+                <p class="mentor-title">${m.title}</p>
+            </div>
+        </div>
+        <div class="mentor-rating">
+            <div class="stars">${stars}</div>
+            <span class="rating-text">${m.averageRating} (${m.totalReviews} reviews)</span>
+        </div>
+        <p class="mentor-desc">${m.bio}</p>
+        <div class="mentor-skills">${skills}</div>
+        <div class="mentor-footer">
+            <div class="mentor-price">
+                <span class="price-amount">${m.currency || '₹'}${m.pricePerSession}</span>
+                <span class="price-unit">/session</span>
+            </div>
+            <button class="book-btn" onclick="openBookModal('${m._id}', '${m.name}')">
+                Book Session
+            </button>
+        </div>
+    </div>`;
+}
+ 
+// ─── BOOK SESSION ─────────────────────────────────────────────────────────────
+function openBookModal(mentorId, mentorName) {
+    if (!getToken()) {
+        showToast('Please login to book a session.', 'error');
+        return openModal('authModal');
+    }
+    document.getElementById('bookMentorId').value      = mentorId;
+    document.getElementById('bookModalTitle').textContent    = `Book Session with ${mentorName}`;
+    document.getElementById('bookModalSubtitle').textContent = `Fill in the details below`;
+    document.getElementById('bookTopic').value    = '';
+    document.getElementById('bookNotes').value    = '';
+    document.getElementById('bookDateTime').value = '';
+ 
+    // Set min datetime to now
+    const now = new Date();
+    now.setMinutes(now.getMinutes() + 30);
+    document.getElementById('bookDateTime').min = now.toISOString().slice(0, 16);
+ 
+    openModal('bookModal');
+}
+ 
+async function handleBookSession() {
+    const mentorId = document.getElementById('bookMentorId').value;
+    const topic    = document.getElementById('bookTopic').value.trim();
+    const dt       = document.getElementById('bookDateTime').value;
+    const duration = document.getElementById('bookDuration').value;
+    const notes    = document.getElementById('bookNotes').value.trim();
+ 
+    if (!topic || !dt) return showToast('Topic and date/time are required.', 'error');
+ 
+    try {
+        const res  = await fetch(`${API}/sessions`, {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({
+                mentorId,
+                topic,
+                scheduledAt: new Date(dt).toISOString(),
+                durationMinutes: Number(duration),
+                notes,
+            }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+ 
+        closeModal('bookModal');
+        showToast(data.message || 'Session booked! 🎉');
+        loadProfile(); // refresh stats
+    } catch (err) {
+        showToast(err.message, 'error');
+    }
+}
+ 
+function showSessionsInfo() {
+    if (!getToken()) {
+        showToast('Please login to view your sessions.', 'error');
+        openModal('authModal');
+    } else {
+        showToast('My Sessions feature — connect this to your sessions page!');
+    }
+}
+ 
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+    loadMentors();   // always load mentors
+    loadProfile();   // load profile if token exists
+});
+</script>
+
+
 </body>
 </html>
