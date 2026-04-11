@@ -69,4 +69,4 @@ userSchema.virtual('daysActive').get(function () {
   return Math.floor(diff / (1000 * 60 * 60 * 24));
 });
 
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.models.User || mongoose.model('User', userSchema);
