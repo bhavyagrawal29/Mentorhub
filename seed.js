@@ -4,7 +4,7 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const Mentor = require('./models/Mentor');
-const User = require('./models/user');
+const User = require('./models/User');
 const connectDB = require('./config/db');
 
 const mentors = [
